@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>My Day Tracker</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <button id="themeToggle" class="theme-toggle">🌙 Toggle Mode</button>
+
+    <div class="container">
+      <h1>My Productivity Dashboard</h1>
+      <p>
+        From start to end — track every move, build your future. Design your
+        day.
+      </p>
+      <div id="clock">00:00:00</div>
+
+      <div class="task-input">
+        <input
+          type="text"
+          id="task"
+          placeholder="What are you doing right now?"
+        />
+        <button id="addBtn" type="button">Add Task</button>
+      </div>
+
+      <div class="content-grid">
+        <div class="dailyTasks">
+          <h2>📅 Today's Timeline</h2>
+          <div id="timeline" class="timeline"></div>
+        </div>
+
+        <div class="pastTasks">
+          <h2>History</h2>
+
+          <div class="date" id="dates">
+            <div class="PastDaysTasks">No past activity</div>
+          </div>
+        </div>
+
+        <!-- ADD THIS BELOW -->
+
+        <div id="historyModal" class="modal">
+          <div class="modal-content">
+            <span id="closeModal">&times;</span>
+
+            <h2 id="modalDate"></h2>
+
+            <div id="modalTasks"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

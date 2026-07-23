@@ -1,0 +1,537 @@
+/* ==========================================================================
+   RESET & BASE TYPOGRAPHY
+   ========================================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  background-color: #f8fafc;
+  color: #0f172a;
+  min-height: 100vh;
+  padding: 2.5rem 1rem;
+  line-height: 1.5;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ==========================================================================
+   DARK MODE SYSTEM
+   ========================================================================== */
+body.dark-mode {
+  background-color: #0b0f19;
+  color: #f1f5f9;
+}
+
+body.dark-mode .container {
+  background: #111827;
+  border-color: #1f2937;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+}
+
+body.dark-mode #clock {
+  background-color: #1f2937;
+  border-color: #374151;
+  color: #38bdf8;
+}
+
+body.dark-mode input[type="text"] {
+  background-color: #1f2937;
+  border-color: #374151;
+  color: #f9fafb;
+}
+
+body.dark-mode input[type="text"]:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+body.dark-mode .dailyTasks,
+body.dark-mode .pastTasks {
+  background-color: #1f2937;
+  border-color: #374151;
+}
+
+body.dark-mode .entry {
+  background-color: #111827;
+  border-color: #374151;
+  color: #f3f4f6;
+}
+
+body.dark-mode hr {
+  border-color: #374151;
+}
+
+/* ==========================================================================
+   THEME TOGGLE BUTTON
+   ========================================================================== */
+.theme-toggle {
+  position: fixed;
+  top: 1.25rem;
+  right: 1.25rem;
+  z-index: 100;
+  padding: 0.6rem 1.2rem;
+  border-radius: 9999px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #0f172a;
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease;
+}
+
+.theme-toggle:hover {
+  transform: translateY(-1px);
+}
+
+body.dark-mode .theme-toggle {
+  background: #1f2937;
+  color: #f9fafb;
+  border-color: #374151;
+}
+
+/* ==========================================================================
+   MAIN DASHBOARD CONTAINER
+   ========================================================================== */
+.container {
+  max-width: 960px;
+  margin: 1rem auto;
+  background: #ffffff;
+  padding: 2.5rem;
+  border-radius: 20px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.04);
+}
+
+.container h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #0f172a;
+  text-align: center;
+  margin-bottom: 0.35rem;
+}
+
+body.dark-mode .container h1 {
+  color: #ffffff;
+}
+
+.container p {
+  text-align: center;
+  color: #64748b;
+  font-size: 0.95rem;
+  margin-bottom: 1.5rem;
+}
+
+body.dark-mode .container p {
+  color: #94a3b8;
+}
+
+#clock {
+  width: fit-content;
+  margin: 0 auto 2rem auto;
+  padding: 0.5rem 1.5rem;
+  background-color: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 9999px;
+  font-family: 'SF Mono', Consolas, Monaco, monospace;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #2563eb;
+  text-align: center;
+}
+
+/* ==========================================================================
+   INPUT SECTION
+   ========================================================================== */
+.task-input {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.task-input input[type="text"] {
+  flex: 1;
+  padding: 0.8rem 1.2rem;
+  border-radius: 10px;
+  border: 1.5px solid #cbd5e1;
+  background-color: #ffffff;
+  font-size: 0.975rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.task-input input[type="text"]:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.task-input button {
+  padding: 0.8rem 1.5rem;
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  white-space: nowrap;
+}
+
+.task-input button:hover {
+  background-color: #1d4ed8;
+}
+
+/* ==========================================================================
+   CONTENT GRID LAYOUT
+   ========================================================================== */
+.content-grid {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr;
+  gap: 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   CONTENT GRID LAYOUT (FIXED HEIGHT & SCROLLBAR)
+   ========================================================================== */
+.dailyTasks,
+.pastTasks {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  height: 480px; /* Fixed height for dashboard layout */
+}
+
+.dailyTasks h2,
+.pastTasks h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #1e293b;
+  flex-shrink: 0;
+}
+
+body.dark-mode .dailyTasks h2,
+body.dark-mode .pastTasks h2 {
+  color: #f3f4f6;
+}
+
+/* ==========================================================================
+   TODAY'S TIMELINE & HISTORY DATES (SCROLLABLE CONTAINERS)
+   ========================================================================== */
+.timeline,
+.date {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  overflow-y: auto;
+  padding-right: 0.4rem; /* Prevents scrollbar from touching content */
+  flex-grow: 1;
+}
+
+/* Custom Sleek Scrollbar */
+.timeline::-webkit-scrollbar,
+.date::-webkit-scrollbar,
+.modal-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.timeline::-webkit-scrollbar-track,
+.date::-webkit-scrollbar-track,
+.modal-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.timeline::-webkit-scrollbar-thumb,
+.date::-webkit-scrollbar-thumb,
+.modal-content::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 20px;
+}
+
+.timeline::-webkit-scrollbar-thumb:hover,
+.date::-webkit-scrollbar-thumb:hover,
+.modal-content::-webkit-scrollbar-thumb:hover {
+  background-color: #94a3b8;
+}
+
+/* Dark Mode Scrollbar Styling */
+body.dark-mode .timeline::-webkit-scrollbar-thumb,
+body.dark-mode .date::-webkit-scrollbar-thumb,
+body.dark-mode .modal-content::-webkit-scrollbar-thumb {
+  background-color: #374151;
+}
+
+body.dark-mode .timeline::-webkit-scrollbar-thumb:hover,
+body.dark-mode .date::-webkit-scrollbar-thumb:hover,
+body.dark-mode .modal-content::-webkit-scrollbar-thumb:hover {
+  background-color: #4b5563;
+}
+
+.entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  border-left: 4px solid #3b82f6;
+  gap: 0.75rem;
+  transition: all 0.2s ease;
+}
+
+.entry:hover {
+  border-color: #cbd5e1;
+}
+
+/* Active Completed Item in Timeline */
+.entry:has(span[style*="text-decoration: line-through"]) {
+  border-left: 4px solid #10b981;
+  background-color: #f0fdf4;
+}
+
+body.dark-mode .entry:has(span[style*="text-decoration: line-through"]) {
+  background-color: #062c19;
+}
+
+.entry span {
+  flex: 1;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #334155;
+  word-break: break-word;
+}
+
+body.dark-mode .entry span {
+  color: #e2e8f0;
+}
+
+.entry button {
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  font-size: 0.825rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.entry button:first-of-type {
+  background-color: #ffffff;
+  color: #475569;
+}
+
+.entry button:first-of-type:hover {
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+
+.entry button:last-of-type {
+  background-color: #ffffff;
+  color: #dc2626;
+  border-color: #fca5a5;
+}
+
+.entry button:last-of-type:hover {
+  background-color: #ef4444;
+  color: #ffffff;
+}
+
+/* Past Tasks Folder Section */
+.date {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.PastDaysTasks {
+  color: #94a3b8;
+  font-size: 0.875rem;
+  text-align: center;
+  padding: 0.75rem 0;
+}
+
+.pastTasks .entry {
+  font-weight: 600;
+  color: #2563eb;
+  cursor: pointer;
+  border-left: 1px solid #e2e8f0;
+}
+
+body.dark-mode .pastTasks .entry {
+  color: #38bdf8;
+  border-left: 1px solid #374151;
+}
+
+/* ==========================================================================
+   HISTORY POPUP (MODAL)
+   ========================================================================== */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background-color: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.modal-content {
+  position: relative;
+  background-color: #ffffff;
+  width: 100%;
+  max-width: 500px;
+  max-height: 80vh;
+  overflow-y: auto;
+  border-radius: 20px;
+  padding: 1.75rem;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+  animation: slideUpModal 0.25s ease-out;
+}
+
+@keyframes slideUpModal {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+body.dark-mode .modal-content {
+  background-color: #111827;
+  border-color: #1f2937;
+  color: #f8fafc;
+}
+
+#closeModal {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #64748b;
+  cursor: pointer;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: #f1f5f9;
+  transition: all 0.2s ease;
+}
+
+#closeModal:hover {
+  background-color: #e2e8f0;
+  color: #0f172a;
+}
+
+body.dark-mode #closeModal {
+  background-color: #1f2937;
+  color: #94a3b8;
+}
+
+body.dark-mode #closeModal:hover {
+  background-color: #374151;
+  color: #ffffff;
+}
+
+#modalDate {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+body.dark-mode #modalDate {
+  color: #ffffff;
+  border-color: #1f2937;
+}
+
+#modalTasks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.history-date {
+  width: 100%;
+  text-align: left;
+  padding: 0.8rem 1rem;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  font-size: 0.925rem;
+  font-weight: 600;
+  color: #1e293b;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.history-date:hover {
+  border-color: #2563eb;
+  background-color: #eff6ff;
+  color: #2563eb;
+}
+
+body.dark-mode .history-date {
+  background-color: #1f2937;
+  border-color: #374151;
+  color: #f3f4f6;
+}
+
+body.dark-mode .history-date:hover {
+  border-color: #3b82f6;
+  background-color: #1e3a8a;
+  color: #ffffff;
+}
+
+
+/* ==========================================================================
+   PREVIOUS DAYS TASKS (SIMPLE RED / GREEN STATUS)
+   ========================================================================== */
+.goal {
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+  font-size: 0.925rem;
+  font-weight: 500;
+  line-height: 1.4;
+  word-break: break-word;
+  margin-bottom: 0.5rem;
+}
+
+/* ❌ Default / Incomplete Tasks: Red */
+.goal {
+  background-color: #ecf4ff;
+  border: 1px solid #0d4ca4;
+  color: #991b1b;
+}
+
+body.dark-mode .goal {
+  background-color: rgba(77, 111, 220, 0.15);
+  border-color: #7168ee;
+  color: #f6f9f9;
+}
+
+/* Clean border indicator */
+.goal {
+  border-left-width: 4px;
+}
