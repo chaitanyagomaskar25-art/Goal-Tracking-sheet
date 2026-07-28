@@ -3,8 +3,8 @@ function timeShower() {
   const now = new Date();
   document.getElementById("clock").innerText = now.toLocaleString();
 }
+timeShower();
 setInterval(timeShower, 1000);
-
 // ==========toggle===========================
 const toggleBtn = document.getElementById("themeToggle");
 const body = document.body;
@@ -174,7 +174,7 @@ function addPrevTask() {
 
   PrevTasks.push({
     date: new Date().toDateString(),
-    tasks: [...tasks],
+    tasks: tasks.map(task => ({ ...task })),
   });
 
   localStorage.setItem("PrevTask", JSON.stringify(PrevTasks));
@@ -187,32 +187,34 @@ function addPrevTask() {
 }
 function scheduleMidnightTask() {
   const now = new Date();
-
   const target = new Date();
 
-  target.setHours(0, 0, 0, 0);
+  target.setHours(8, 8, 0, 0);
 
-  if (now > target) {
+  if (now >= target) {
     target.setDate(target.getDate() + 1);
   }
 
   const delay = target - now;
 
-  console.log("Runs after", delay / 1000, "seconds");
+  console.log(`Next task move in ${Math.floor(delay / 1000)} seconds`);
 
   setTimeout(() => {
     console.log("Moving today's tasks...");
 
     addPrevTask();
+
+    // Schedule again for the next day
+    scheduleMidnightTask();
   }, delay);
 }
 
 scheduleMidnightTask();
 
+
 //================PREVIOUS TASK STORAGE=====================
 
 let PrevTasks = JSON.parse(localStorage.getItem("PrevTask")) || [];
-renderPrevTasks();
 
 function renderPrevTasks() {
   const dates = document.getElementById("dates");
@@ -250,6 +252,7 @@ function renderPrevTasks() {
     dates.appendChild(card);
   });
 }
+renderPrevTasks();
 
 function openMonth(month, monthTasks) {
   modalDate.textContent = month;
