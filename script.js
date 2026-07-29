@@ -189,7 +189,7 @@ function scheduleMidnightTask() {
   const now = new Date();
   const target = new Date();
 
-  target.setHours(0, 0, 0, 0);
+  target.setHours(9, 54, 0, 0);
 
   if (now >= target) {
     target.setDate(target.getDate() + 1);
