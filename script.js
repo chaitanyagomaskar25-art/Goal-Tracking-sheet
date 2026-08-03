@@ -167,13 +167,17 @@ window.addEventListener("click", (e) => {
   }
 });
 
-//====================DAILY TASK MOVE LOGIC=====================
+//====================DAILY TASK=====================
+
 
 function addPrevTask() {
   if (tasks.length === 0) return;
 
+  const yesterday = new Date();
+  yesterday.setDate(yesterday.getDate() - 1);
+
   PrevTasks.push({
-    date: new Date().toDateString(),
+    date: yesterday.toDateString(),
     tasks: tasks.map(task => ({ ...task })),
   });
 
@@ -185,11 +189,12 @@ function addPrevTask() {
   renderTasks();
   renderPrevTasks();
 }
+
 function scheduleMidnightTask() {
   const now = new Date();
   const target = new Date();
 
-  target.setHours(15, 34, 0, 0);
+  target.setHours(15, 41, 0, 0);
 
   if (now >= target) {
     target.setDate(target.getDate() + 1);
@@ -204,7 +209,6 @@ function scheduleMidnightTask() {
 
     addPrevTask();
 
-    // Schedule again for the next day
     scheduleMidnightTask();
   }, delay);
 }
@@ -212,7 +216,7 @@ function scheduleMidnightTask() {
 scheduleMidnightTask();
 
 
-//================PREVIOUS TASK STORAGE=====================
+//================PREVIOUS TASK=====================
 
 let PrevTasks = JSON.parse(localStorage.getItem("PrevTask")) || [];
 
